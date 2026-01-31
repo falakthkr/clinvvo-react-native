@@ -7,7 +7,7 @@ import {
 } from 'react-native';
 import { Edit2, Trash2, CheckCircle2, Clock, List as ListIcon } from 'lucide-react-native';
 
-const TaskItem = ({ item, onEdit, onDelete, onChangeStatus }) => {
+const TaskItem = ({ item, onEdit, onDelete, onChangeStatus, onPress }) => {
 
     const getStatusInfo = (status) => {
         switch (status) {
@@ -24,13 +24,16 @@ const TaskItem = ({ item, onEdit, onDelete, onChangeStatus }) => {
     return (
         <View style={styles.card}>
             <View style={styles.cardHeader}>
-                <View style={styles.titleContainer}>
+                <TouchableOpacity
+                    style={styles.titleContainer}
+                    onPress={onPress}
+                >
                     <Text style={styles.title} numberOfLines={1}>{item.title}</Text>
                     <View style={[styles.statusBadge, { backgroundColor: statusInfo.color + '20' }]}>
                         <StatusIcon size={12} color={statusInfo.color} />
                         <Text style={[styles.statusText, { color: statusInfo.color }]}>{statusInfo.label}</Text>
                     </View>
-                </View>
+                </TouchableOpacity>
                 <View style={styles.headerActions}>
                     <TouchableOpacity
                         style={styles.iconButton}
@@ -47,7 +50,9 @@ const TaskItem = ({ item, onEdit, onDelete, onChangeStatus }) => {
                 </View>
             </View>
 
-            <Text style={styles.description} numberOfLines={3}>{item.description}</Text>
+            <TouchableOpacity onPress={onPress}>
+                <Text style={styles.description} numberOfLines={3}>{item.description}</Text>
+            </TouchableOpacity>
 
             <View style={styles.statusFooter}>
                 <Text style={styles.moveText}>Move to:</Text>
@@ -66,6 +71,8 @@ const TaskItem = ({ item, onEdit, onDelete, onChangeStatus }) => {
         </View>
     );
 };
+
+
 
 const styles = StyleSheet.create({
     card: {

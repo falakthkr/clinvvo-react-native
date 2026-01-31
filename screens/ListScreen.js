@@ -6,7 +6,7 @@ import TaskItem from '../components/TaskItem';
 import TaskModal from '../components/TaskModal';
 import { Plus, Filter } from 'lucide-react-native';
 
-const ListScreen = () => {
+const ListScreen = ({ navigation }) => {
     const dispatch = useDispatch();
     const allTasks = useSelector((state) => state.tasks.todoItems);
 
@@ -52,11 +52,34 @@ const ListScreen = () => {
                     <Text style={styles.headerTitle}>Task List</Text>
                     <Text style={styles.headerSubtitle}>Manage your new ideas</Text>
                 </View>
+                <View style={styles.headerRight}>
+                    <TouchableOpacity
+                        style={styles.filterButton}
+                        onPress={() => setShowFilterOptions(!showFilterOptions)}
+                    >
+                        <Filter size={20} color={filter === 'ALL' ? '#6B7280' : '#3B82F6'} />
+                    </TouchableOpacity>
+                </View>
+            </View>
+
+            <View style={styles.navBar}>
                 <TouchableOpacity
-                    style={styles.filterButton}
-                    onPress={() => setShowFilterOptions(!showFilterOptions)}
+                    style={[styles.navItem, styles.navItemActive]}
+                    onPress={() => navigation.navigate('List')}
                 >
-                    <Filter size={20} color={filter === 'ALL' ? '#6B7280' : '#3B82F6'} />
+                    <Text style={[styles.navText, styles.navTextActive]}>All</Text>
+                </TouchableOpacity>
+                <TouchableOpacity
+                    style={styles.navItem}
+                    onPress={() => navigation.navigate('Todo')}
+                >
+                    <Text style={styles.navText}>Todo</Text>
+                </TouchableOpacity>
+                <TouchableOpacity
+                    style={styles.navItem}
+                    onPress={() => navigation.navigate('Progress')}
+                >
+                    <Text style={styles.navText}>Progress</Text>
                 </TouchableOpacity>
             </View>
 
@@ -84,6 +107,7 @@ const ListScreen = () => {
                         onEdit={handleEdit}
                         onDelete={handleDelete}
                         onChangeStatus={handleChangeStatus}
+                        onPress={() => navigation.navigate('TaskDetail', { taskId: item.id })}
                     />
                 )}
                 keyExtractor={(item) => item.id}
@@ -136,6 +160,34 @@ const styles = StyleSheet.create({
         fontSize: 14,
         color: '#6B7280',
         marginTop: 2,
+    },
+    headerRight: {
+        flexDirection: 'row',
+        alignItems: 'center',
+    },
+    navBar: {
+        flexDirection: 'row',
+        paddingHorizontal: 16,
+        paddingBottom: 8,
+        backgroundColor: '#FFF',
+        gap: 12,
+    },
+    navItem: {
+        paddingVertical: 8,
+        paddingHorizontal: 16,
+        borderRadius: 12,
+        backgroundColor: '#F3F4F6',
+    },
+    navItemActive: {
+        backgroundColor: '#3B82F6',
+    },
+    navText: {
+        fontSize: 14,
+        fontWeight: '600',
+        color: '#4B5563',
+    },
+    navTextActive: {
+        color: '#FFF',
     },
     filterButton: {
         padding: 8,

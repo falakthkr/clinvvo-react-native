@@ -1,4 +1,4 @@
-import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
+import { createNativeStackNavigator } from '@react-navigation/native-stack';
 import { NavigationContainer } from '@react-navigation/native';
 import { StatusBar } from 'react-native';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
@@ -7,9 +7,9 @@ import { store } from './app/store';
 import ListScreen from './screens/ListScreen';
 import TodoScreen from './screens/TodoScreen';
 import ProgressScreen from './screens/ProgressScreen';
-import { List, CheckSquare, Activity } from 'lucide-react-native';
+import TaskDetailScreen from './screens/TaskDetailScreen';
 
-const Tab = createBottomTabNavigator();
+const Stack = createNativeStackNavigator();
 
 function App() {
   return (
@@ -17,30 +17,41 @@ function App() {
       <SafeAreaProvider>
         <StatusBar barStyle="dark-content" />
         <NavigationContainer>
-          <Tab.Navigator
-            screenOptions={({ route }) => ({
-              tabBarIcon: ({ focused, color, size }) => {
-                if (route.name === 'List') return <List size={size} color={color} />;
-                if (route.name === 'Todo') return <CheckSquare size={size} color={color} />;
-                if (route.name === 'Progress') return <Activity size={size} color={color} />;
-              },
-              tabBarActiveTintColor: '#3B82F6',
-              tabBarInactiveTintColor: '#9CA3AF',
-              headerShown: false,
-              tabBarStyle: {
-                height: 70,
+          <Stack.Navigator
+            initialRouteName="List"
+            screenOptions={{
+              headerStyle: {
                 backgroundColor: '#FFF',
-                borderTopWidth: 1,
-                borderTopColor: '#F3F4F6',
-                paddingBottom: 20,
-              }
-
-            })}
+              },
+              headerShadowVisible: false,
+              headerTitleStyle: {
+                fontWeight: '800',
+                color: '#111827',
+              },
+              headerTintColor: '#3B82F6',
+            }}
           >
-            <Tab.Screen name="List" component={ListScreen} />
-            <Tab.Screen name="Todo" component={TodoScreen} />
-            <Tab.Screen name="Progress" component={ProgressScreen} />
-          </Tab.Navigator>
+            <Stack.Screen
+              name="List"
+              component={ListScreen}
+              options={{ title: 'All Tasks' }}
+            />
+            <Stack.Screen
+              name="Todo"
+              component={TodoScreen}
+              options={{ title: 'Pending' }}
+            />
+            <Stack.Screen
+              name="Progress"
+              component={ProgressScreen}
+              options={{ title: 'In Progress' }}
+            />
+            <Stack.Screen
+              name="TaskDetail"
+              component={TaskDetailScreen}
+              options={{ title: 'Task Details' }}
+            />
+          </Stack.Navigator>
         </NavigationContainer>
       </SafeAreaProvider>
     </Provider>
@@ -48,4 +59,5 @@ function App() {
 }
 
 export default App;
+
 
